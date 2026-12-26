@@ -12,10 +12,6 @@
 
 #### Apache (Web Host Version) + Apache (Docker Version) [KuzApp-Docker Branch](https://github.com/Kusanagi8200/KuzApp/tree/KuzApp-Docker)
 
-![Kuzapp-Web1](kuzapp-images/login1.png)
-![Kuzapp-Web1](kuzapp-images/login2.png)
-![Kuzapp-Web1](kuzapp-images/login3.png)
-![Kuzapp-Web1](kuzapp-images/login4.png)
 
 ![Kuzapp-Web](https://github.com/Kusanagi8200/Kusanagi8200/blob/main/KUZAPP.jpg)
 
@@ -28,6 +24,27 @@ It allows users to execute various system administration scripts securely after 
 The application is currently in Beta version 0.2-2025 and supports features like user registration, secure login, and script execution for system updates, network checks, and more.**
 
 
+---
+
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>INTERFACE PREVIEW</code></strong></summary>
+
+#### **`INTERFACE PREVIEW`**
+
+![Kuzapp-Web1](kuzapp-images/login1.png)
+![Kuzapp-Web1](kuzapp-images/login2.png)
+![Kuzapp-Web1](kuzapp-images/login3.png)
+![Kuzapp-Web1](kuzapp-images/login4.png)
+
+</details>
+
+<details>
+<summary><strong><code>FEATURES</code></strong></summary>
+
 #### **FEATURES**
 
 **User Authentication -->** Secure login and registration system with password hashing (SHA-256).
@@ -38,6 +55,11 @@ The application is currently in Beta version 0.2-2025 and supports features like
 
 **SSL Support -->** Runs on HTTPS with a self-signed certificate for secure communication.
 
+
+</details>
+
+<details>
+<summary><strong><code>PREREQUISITES</code></strong></summary>
 
 #### **PREREQUISITES**
 
@@ -52,6 +74,11 @@ OpenSSL for certificate generation
 **Network -->** A static IP address (e.g., 192.168.124.187 as used in the configuration).
 
 **Git -->** To clone the repository.
+
+</details>
+
+<details>
+<summary><strong><code>INSTALLATION INSTRUCTIONS --&gt; 2 WAYS</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -69,6 +96,11 @@ ________________________________________________________________________________
 
 **2/ ADMIN-SYS INSTALL**
 
+</details>
+
+<details>
+<summary><strong><code>STEP 1 --&gt; INSTALL REQUIRED PACKAGES</code></strong></summary>
+
 #### **STEP 1 --> Install Required Packages**
 
 Run the following commands to install Apache2, PHP, and MySQL dependencies depends on your system
@@ -82,6 +114,11 @@ Verify that the mysqli PHP module is enabled
 
     php -m | grep mysqli
 
+</details>
+
+<details>
+<summary><strong><code>STEP 2 --&gt; CLONE THE KUZAPP REPOSITORY</code></strong></summary>
+
 _____________________________________________________________________________________________
 
 #### **STEP 2 --> Clone the KuzApp Repository**
@@ -91,6 +128,11 @@ Clone the KuzApp repository from GitHub to the Apache web directory
     sudo git clone https://github.com/Kusanagi8200/KuzApp.git /var/www/html/KuzApp
 
 **All necessary files are available in the repository --> https://github.com/Kusanagi8200/KuzApp/tree/main**
+
+</details>
+
+<details>
+<summary><strong><code>STEP 3 --&gt; SET UP MYSQL DATABASE</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -121,6 +163,11 @@ Create the database and user
 
 Replace kuzapp_user and your_secure_password with your desired username and password.
 
+</details>
+
+<details>
+<summary><strong><code>STEP 4 --&gt; GENERATE SELF-SIGNED SSL CERTIFICATE</code></strong></summary>
+
 _____________________________________________________________________________________________
 
 #### **STEP 4 --> Generate Self-Signed SSL Certificate**
@@ -135,6 +182,11 @@ Create directories for SSL certificates and generate a self-signed certificate
     -subj "/C=$COUNTRY/ST=$REGION/L=$CITY/O=KuzApp/OU=IT/CN=$IP"
 
 Replace $IP with your server's IP address.
+
+</details>
+
+<details>
+<summary><strong><code>STEP 5 --&gt; CONFIGURE APACHE VIRTUAL HOST</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -168,6 +220,11 @@ Enable the site and restart Apache
     sudo a2ensite KuzApp.conf
     sudo systemctl restart apache2
 
+</details>
+
+<details>
+<summary><strong><code>STEP 6 --&gt; SET UP FILE PERMISSIONS</code></strong></summary>
+
 _____________________________________________________________________________________________
 
 #### **STEP 6 --> Set Up File Permissions**
@@ -176,6 +233,11 @@ Set the correct ownership and permissions for the KuzApp directory
 
     sudo chown -R www-data --> www-data /var/www/html/KuzApp
     sudo chmod -R 755 /var/www/html/KuzApp
+
+</details>
+
+<details>
+<summary><strong><code>STEP 7 --&gt; CONFIGURE DATABASE CONNECTION</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -196,12 +258,22 @@ Create or edit the config.php file in /var/www/html/KuzApp with the correct data
     }
     ?>
 
+</details>
+
+<details>
+<summary><strong><code>STEP 8 --&gt; VERIFY BACKGROUND IMAGE</code></strong></summary>
+
 _____________________________________________________________________________________________
 
 #### **STEP 8 --> Verify Background Image**
 
 The background image (KuzApp-Fond.jpg) is included in the repository and should be located in /var/www/html/KuzApp.   
 This image is referenced in the CSS for the application’s background.
+
+</details>
+
+<details>
+<summary><strong><code>STEP 9 --&gt; TEST THE APPLICATION</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -211,6 +283,11 @@ Open a web browser and navigate to --> https://$IP:8443/KuzApp/login.php
 
 You may need to accept the self-signed certificate warning in your browser.
 
+
+</details>
+
+<details>
+<summary><strong><code>USAGE INSTRUCTIONS</code></strong></summary>
 
 _____________________________________________________________________________________________
 
@@ -238,6 +315,11 @@ Additional buttons (1–9) allow viewing the script contents in text format befo
 Click the "LOG OUT" link in the bottom banner to return to the login page.
 
 
+</details>
+
+<details>
+<summary><strong><code>SECURITY NOTES</code></strong></summary>
+
 _____________________________________________________________________________________________
 
 #### **SECURITY NOTES**
@@ -247,12 +329,22 @@ Password Hashing --> Passwords are hashed using SHA-256, but consider upgrading 
 Input Sanitization --> The application uses mysqli_real_escape_string to prevent SQL injection. Ensure all inputs are validated and sanitized.
 File Permissions --> The /var/www/html/KuzApp directory is owned by www-data with 755 permissions to ensure security.
 
+</details>
+
+<details>
+<summary><strong><code>TROUBLESHOOTING</code></strong></summary>
+
 #### **TROUBLESHOOTING**
 
 Apache Errors --> Check Apache logs at /var/log/apache2/error.log for issues.
 Database Connection Issues --> Verify config.php credentials and ensure MySQL is running (sudo systemctl status mysql).
 SSL Issues --> Ensure the certificate paths in KuzApp.conf are correct and the SSL module is enabled.
 Script Execution --> Ensure the PHP files for scripts (e.g., update-script.php) exist in the repository and are executable.
+
+</details>
+
+<details>
+<summary><strong><code>FUTUR IMPROVEMENTS</code></strong></summary>
 
 #### **FUTUR IMPROVEMENTS**
 
@@ -262,8 +354,15 @@ Support for multi-user roles (e.g., admin vs. regular user).
 Replace self-signed certificate with a trusted one.
 Add logging for script execution and user actions.
 
+</details>
+
+<details>
+<summary><strong><code>LICENCE</code></strong></summary>
+
 ### **LICENCE**
 This project is for educational purposes and is not licensed for commercial use.
+
+</details>
 
 ---
 
